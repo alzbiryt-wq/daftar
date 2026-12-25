@@ -1,24 +1,26 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0A0A0A"><link rel="icon" href="icon-192.png"><title>دفتر المتابعة والمبيعات</title>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;800&display=swap" rel="stylesheet">
 <style>
-:root{--g:linear-gradient(120deg,#D4AF37,#FFD700);--au:#D4AF37;--r:#D32F2F;--tint:#d4af3722}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,var(--tint),#0A0A0A 45%) fixed #0A0A0A;color:#ddd;font:16px Tajawal,sans-serif;padding:12px 12px 90px}
-h1,h2,h3{color:#fff;margin:8px 0}h1{font-size:22px;border-bottom:2px solid var(--au);padding-bottom:8px}
-input,select,textarea,button{font:inherit;border-radius:8px;border:1px solid #4a3f1d;background:#141414;color:#fff;padding:9px;max-width:100%}
-button{cursor:pointer}.p{background:var(--g);color:#000;font-weight:800}.d{border-color:var(--r);color:#ff8a80}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#141414;border-top:1px solid var(--au);z-index:2}nav button{flex:1;border:0;border-radius:0}nav .on{color:#FFD700;box-shadow:inset 0 3px var(--au)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
-.c{background:#141414;border:1px solid #2e2818;border-radius:12px;padding:12px;transition:transform .25s}.c b{display:block;color:#FFD700;font-size:20px}
-@media(hover:hover){.c:hover{transform:perspective(800px) rotateX(2deg) translateY(-2px)}}
-.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}
-.wrap{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap}th{color:var(--au)}th,td{padding:8px;border-bottom:1px solid #2a2a2a;text-align:right}
-.s0{color:#ff6b61}.s1{color:#ffa726}.s2{color:#81c784}
-dialog{background:#101010;color:#ddd;border:1px solid var(--au);border-radius:14px;width:min(640px,96vw)}dialog::backdrop{backdrop-filter:blur(5px);background:#0008}
-dialog[open],main{animation:in .35s cubic-bezier(.2,1.3,.4,1)}@keyframes in{from{opacity:0;transform:translateY(14px)}}
-label{display:block;font-size:14px}label>input,label>select{width:100%}
-.calm *,.calm{animation:none!important;transition:none!important}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media(min-width:800px){body{padding:20px 200px 20px 20px}nav{top:0;left:auto;width:180px;flex-direction:column;justify-content:center;border:0;border-left:1px solid var(--au)}nav button{flex:0;padding:16px}}
+:root{--g:linear-gradient(120deg,#D4AF37,#FFD700);--au:#D4AF37;--tint:#d4af3718}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,var(--tint),#0A0A0A 40%) fixed #0A0A0A;color:#e6e6e6;font:16px/1.6 Tajawal,sans-serif;padding:14px 14px 100px}
+#app{max-width:760px;margin:auto}h1{font-size:20px;color:#FFD700;text-align:center;margin:4px 0 12px}h2{color:#fff;font-size:19px}h3{color:var(--au);font-size:16px;margin:18px 0 8px}
+input,select,button{font:inherit;min-height:46px;border-radius:12px;border:1px solid #333;background:#1b1b1b;color:#fff;padding:8px 12px;max-width:100%}
+input:focus,select:focus{outline:2px solid var(--au)}button{cursor:pointer}.p{background:var(--g);color:#000;font-weight:800;border:0}.d{color:#ff8a80;border-color:#D32F2F}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#141414;border-top:1px solid #2e2818;z-index:2;padding-bottom:env(safe-area-inset-bottom,0)}nav button{flex:1;border:0;border-radius:0;background:none;color:#999;font-size:13px;line-height:1.4;min-height:62px}nav span{display:block;font-size:20px}nav .on{color:#FFD700;font-weight:800;box-shadow:inset 0 3px var(--au)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:8px 0}
+.c{background:#141414;border:1px solid #262626;border-radius:16px;padding:14px;margin:10px 0}.grid>.c{margin:0}.c b{display:block;color:#FFD700;font-size:19px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}.chips{flex-wrap:nowrap;overflow:auto}.chips button{white-space:nowrap;border-radius:30px;min-height:38px;padding:4px 16px}
+.head{display:flex;justify-content:space-between;gap:8px;align-items:center}.head b{font-size:18px;color:#fff}
+.tag{font-size:13px;border:1px solid;border-radius:20px;padding:2px 10px;white-space:nowrap}.s0{color:#ff6b61}.s1{color:#ffa726}.s2{color:#81c784}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0;text-align:center}.nums div{background:#1b1b1b;border-radius:10px;padding:6px;font-size:13px}.nums b{font-size:15px}
+summary{cursor:pointer;color:var(--au);padding:8px 0}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0}dt{color:#999}dd{margin:0}
+.fab{position:fixed;bottom:76px;left:16px;border-radius:30px;padding:10px 22px;box-shadow:0 6px 18px #000a;z-index:1}
+fieldset{border:1px solid #2e2818;border-radius:14px;margin:12px 0;padding:8px 12px}legend{color:var(--au);font-weight:800}
+dialog{background:#101010;color:#ddd;border:1px solid var(--au);border-radius:18px;width:min(640px,96vw)}dialog::backdrop{backdrop-filter:blur(5px);background:#000a}
+.save{position:sticky;bottom:-16px;background:#101010;padding:10px 0}
+dialog[open],main{animation:in .3s cubic-bezier(.2,1.2,.4,1)}@keyframes in{from{opacity:0;transform:translateY(10px)}}
+label{display:block;font-size:14px;color:#bbb}label>input,label>select{width:100%}
+.calm *{animation:none!important}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 @media print{body>:not(dialog){display:none}}
 </style></head><body><div id="app">جارٍ التحميل…</div><dialog id="dlg"></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -53,24 +55,31 @@ function demo(){return [['أم أحمد','ملابس',12000,15000,'YER',2,'من 
 
 const match=o=>!q||Object.values(o).join(' ').toLowerCase().includes(q.toLowerCase());
 const live=()=>orders.filter(o=>!o.archived);
-function dash(){const L=live().filter(o=>match(o)&&(!from||o.date>=from)&&(!to||o.date<=to));
- const card=(t,v)=>`<div class="c">${t}<b>${v}</b></div>`, types={};L.forEach(o=>types[o.type]=(types[o.type]||0)+1);
- let uniP=0,uniS=0;L.forEach(o=>{uniP+=conv(o.price-o.cost,o.currency,uni);uniS+=conv(+o.price,o.currency,uni)});
- return `<div class="row">من <input type="date" data-v="from" value="${from}"> إلى <input type="date" data-v="to" value="${to}"></div>
-<div class="grid">${card('عدد الطلبات',L.length)}${card('عدد الزبائن',new Set(L.map(o=>o.phone||o.name)).size)}${card('لم تُسلم بعد',L.filter(o=>o.status!==ST[2]).length)}
-${Object.keys(CUR).map(c=>{const x=L.filter(o=>o.currency===c),s=x.reduce((a,o)=>a+ +o.price,0),p=x.reduce((a,o)=>a+(o.price-o.cost),0);return card('مبيعات '+c,money(s,c))+card('أرباح '+c,money(p,c))}).join('')}</div>
-<div class="c"><div class="row">الموحّد بعملة <select data-v="uni">${opts(Object.keys(CUR),uni)}</select></div>المبيعات<b>${isNaN(uniS)?'أدخل أسعار الصرف':money(uniS,uni)}</b>الأرباح<b>${isNaN(uniP)?'—':money(uniP,uni)}</b></div>
-<h3>الذمم والسلف (كل التواريخ)</h3><div class="grid">${Object.keys(CUR).map(c=>{const x=live().filter(o=>match(o)&&o.currency===c);return card('متبقي بذمة الزبائن '+c,money(x.reduce((a,o)=>a+rem(o),0),c))+card('<span class="s0">مقدّم من طرفنا '+c+'</span>',money(x.reduce((a,o)=>a+adv(o),0),c))}).join('')}</div>
-<h3>البضائع حسب النوع</h3><div class="grid">${Object.entries(types).map(([k,v])=>card(esc(k),v)).join('')||'لا توجد طلبات في هذه الفترة'}</div>
+function dash(){const L=live().filter(o=>match(o)&&(!from||o.date>=from)&&(!to||o.date<=to)),all=live().filter(match);
+ const card=(t,v)=>`<div class="c">${t}<b>${v}</b></div>`,types={},sum=(a,f)=>a.reduce((s,o)=>s+f(o),0);L.forEach(o=>types[o.type]=(types[o.type]||0)+1);
+ const uS=sum(L,o=>conv(+o.price,o.currency,uni)),uP=sum(L,o=>conv(o.price-o.cost,o.currency,uni));
+ return `<div class="grid">${card('الطلبات',L.length)}${card('الزبائن',new Set(L.map(o=>o.phone||o.name)).size)}${card('لم تُسلم',L.filter(o=>o.status!==ST[2]).length)}</div>
+<div class="c"><div class="grid"><label>من تاريخ<input type="date" data-v="from" value="${from}"></label><label>إلى تاريخ<input type="date" data-v="to" value="${to}"></label></div></div>
+${Object.keys(CUR).map(c=>{const x=L.filter(o=>o.currency===c),a=all.filter(o=>o.currency===c);return `<h3>${{YER:'الريال اليمني',SAR:'الريال السعودي',USD:'الدولار'}[c]}</h3><div class="grid">${card('المبيعات',money(sum(x,o=>+o.price),c))}${card('الأرباح',money(sum(x,o=>o.price-o.cost),c))}${card('باقي على الزبائن (الكل)',money(sum(a,rem),c))}${card('<span class="s0">سلف من طرفنا (الكل)</span>',money(sum(a,adv),c))}</div>`}).join('')}
+<h3>الإجمالي الموحّد</h3><div class="c"><select data-v="uni">${opts(Object.keys(CUR),uni)}</select><div class="grid">${card('المبيعات',isNaN(uS)?'أدخل أسعار الصرف':money(uS,uni))}${card('الأرباح',isNaN(uP)?'—':money(uP,uni))}</div></div>
+<h3>حسب نوع البضاعة</h3><div class="grid">${Object.entries(types).map(([k,v])=>card(esc(k),v)).join('')||'لا توجد طلبات'}</div>
 <h3>حاسبة التحويل</h3><div class="c"><div class="row"><input id="amt" type="number" placeholder="المبلغ"><select id="ac">${opts(Object.keys(CUR),cfg.cur)}</select></div><b id="res">—</b></div>`}
 const opts=(a,v)=>a.map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join('');
 const wa=p=>p?`<a href="https://wa.me/${String(p).replace(/\D/g,'')}" target="_blank" rel="noopener" aria-label="واتساب">💬</a>`:'';
+const opened=new Set();
+document.addEventListener('toggle',e=>{const id=e.target.dataset?.o;if(id)e.target.open?opened.add(id):opened.delete(id)},true);
 function list(){const L=orders.filter(o=>!!o.archived===arch&&match(o)&&(!pf||o.place===pf)&&(flt==='all'||(flt==='no'?o.status!==ST[2]:flt===ST[2]?o.status===flt:o.buy===flt)));
  const cols=[...F,...cfg.fields.map(f=>[f.k,f.label])];
- return `<div class="row"><button class="p" data-a="new">+ طلب جديد</button><button data-a="field">+ إضافة خانة جديدة</button></div>
-<div class="row">${[['all','الكل'],['no','لم يُسلم'],[ST[2],'تم التسليم'],['حجز','حجز'],['من المتجر','من المتجر']].map(f=>`<button data-f="${f[0]}" class="${flt===f[0]?'p':''}">${f[1]}</button>`).join('')}<button data-a="arch">${arch?'العودة للطلبات':'الأرشيف'}</button></div>
-<div class="row">مكان الغرض <select data-v="pf"><option value="">كل الأماكن</option>${opts(places().slice(0,-1),pf)}</select><button data-a="place">+ موقع</button></div>
-<div class="c wrap"><table><tr><th>#</th>${cols.map(c=>`<th>${esc(c[1])}</th>`).join('')}<th>المكسب</th><th>المتبقي</th><th></th></tr>${L.map(o=>`<tr><td>#${String(+o.no).padStart(3,'0')}</td>${cols.map(([k])=>`<td class="${k==='status'?'s'+ST.indexOf(o[k]):''}">${k==='pay'||k==='place'?quick(o,k):k==='cost'||k==='price'?money(o[k],o.currency):k==='paid'?money(payOf(o)===PAY[0]?o.price:o.paid,o.currency):k==='adv'?money(adv(o),o.currency):esc(o[k])}${k==='phone'||k==='tphone'?' '+wa(o[k]):''}</td>`).join('')}<td>${money(o.price-o.cost,o.currency)}</td><td>${money(rem(o),o.currency)}</td><td><button data-a="edit" data-id="${esc(o.id)}">تعديل</button> <button data-a="bill" data-id="${esc(o.id)}">وصل</button> <button class="d" data-a="del" data-id="${esc(o.id)}">${arch?'استعادة':'أرشفة'}</button></td></tr>`).join('')}</table>${L.length?'':'لا توجد طلبات مطابقة'}</div>`}
+ const val=(o,k)=>k==='cost'||k==='price'?money(o[k],o.currency):k==='paid'?money(o.price-rem(o),o.currency):k==='adv'?money(adv(o),o.currency):k==='pay'?esc(payOf(o)):esc(o[k])||'—';
+ return `<div class="row chips">${[['all','الكل'],['no','لم يُسلم'],[ST[2],'تم التسليم'],['حجز','حجز'],['من المتجر','من المتجر']].map(f=>`<button data-f="${f[0]}" class="${flt===f[0]?'p':''}">${f[1]}</button>`).join('')}</div>
+<div class="row"><select data-v="pf"><option value="">كل أماكن الغرض</option>${opts(places().slice(0,-1),pf)}</select><button data-a="arch">${arch?'العودة للطلبات':'الأرشيف'}</button></div>
+${L.map(o=>`<div class="c"><div class="head"><b>${esc(o.name)}</b><span class="tag s${ST.indexOf(o.status)}">${esc(o.status)}</span></div>
+<div>#${String(+o.no).padStart(3,'0')} · ${esc(o.type)} · ${esc(o.date)} ${wa(o.phone)}</div>
+<div class="nums"><div>السعر<b>${money(o.price,o.currency)}</b></div><div>المكسب<b>${money(o.price-o.cost,o.currency)}</b></div><div>المتبقي<b class="${rem(o)?'s0':'s2'}">${money(rem(o),o.currency)}</b></div></div>
+<div class="grid"><label>الدفع${quick(o,'pay')}</label><label>مكان الغرض${quick(o,'place')}</label></div>
+<details data-o="${esc(o.id)}" ${opened.has(o.id)?'open':''}><summary>كل التفاصيل</summary><dl>${cols.map(([k,l])=>`<dt>${esc(l)}</dt><dd>${val(o,k)} ${k==='phone'||k==='tphone'?wa(o[k]):''}</dd>`).join('')}</dl></details>
+<div class="row"><button class="p" data-a="bill" data-id="${esc(o.id)}">الوصل</button><button data-a="edit" data-id="${esc(o.id)}">تعديل</button><button class="d" data-a="del" data-id="${esc(o.id)}">${arch?'استعادة':'أرشفة'}</button></div></div>`).join('')||'<div class="c">لا توجد طلبات. اضغط «+ طلب جديد» للبدء.</div>'}
+<button data-a="field">+ إضافة خانة جديدة</button><button data-a="place">+ موقع جديد</button><button class="p fab" data-a="new">+ طلب جديد</button>`}
 function people(){const g=(t,n,p,a)=>{const m=new Map();[...live()].reverse().forEach(o=>o[n]&&m.set(o[n],o));return `<h3>${t}</h3><div class="grid">${[...m.values()].filter(match).map(o=>`<div class="c"><b>${esc(o[n])}</b>${esc(o[p])} ${wa(o[p])}<br>الحساب: ${esc(o[a])||'—'}</div>`).join('')}</div>`};return g('الزبائن','name','phone','acc')+g('التجار','trader','tphone','tacc')}
 function settings(){const n=(k,t)=>`<label>${t}<input type="number" step="any" data-c="${k}" value="${esc(cfg[k])}"></label>`;
  return `<h3>أسعار الصرف اليومية</h3><div class="grid">${n('sy','1 ريال سعودي = ? يمني')}${n('uy','1 دولار = ? يمني')}${n('us','1 دولار = ? سعودي')}<label>العملة الافتراضية<select data-c="cur">${opts(Object.keys(CUR),cfg.cur)}</select></label></div>
@@ -81,11 +90,13 @@ function render(){document.body.classList.toggle('calm',cfg.calm);document.body.
  const due=Date.now()-cfg.backup>7*864e5;
  $('#app').innerHTML=`<h1>دفتر المتابعة والمبيعات</h1>${sb?'':'<p class="d">وضع تجريبي: البيانات على هذا الجهاز فقط، دون تسجيل دخول.</p>'}${due?'<p class="s1">حان وقت أخذ نسخة احتياطية (من الإعدادات).</p>':''}
 <input id="q" style="width:100%" placeholder="ابحث باسم أو جوال أو تاجر أو نوع بضاعة" value="${esc(q)}"><main>${q&&tab!=='people'?list():{dash,orders:list,people,set:settings}[tab]()}</main>
-<nav>${Object.entries(TABS).map(([k,v])=>`<button data-t="${k}" class="${tab===k?'on':''}">${v}</button>`).join('')}</nav>`}
+<nav>${Object.entries(TABS).map(([k,v])=>`<button data-t="${k}" class="${tab===k?'on':''}"><span>${{dash:'📊',orders:'📒',people:'👥',set:'⚙️'}[k]}</span>${v}</button>`).join('')}</nav>`}
 const show=h=>{$('#dlg').innerHTML=h;$('#dlg').showModal()};
 function form(o){const all=[...F,...cfg.fields.map(f=>[f.k,f.label,f.type==='list'?['',...f.opts]:f.type])];
- show(`<form method="dialog" id="of" data-id="${esc(o.id||'')}"><h2>${o.id?'تعديل الطلب':'طلب جديد'}</h2><div class="grid">${all.map(([k,l,t='text'])=>{const v=o[k]??(k==='date'?today():k==='currency'?cfg.cur:k==='pay'?PAY[2]:'');if(t==='T')t=cfg.types;if(t==='P')t=['',...places(v)];return `<label>${esc(l)}${Array.isArray(t)?`<select name="${k}">${opts(t,v)}</select>`:`<input name="${k}" type="${t}" step="any" value="${esc(v)}" ${k==='name'||k==='price'||k==='cost'?'required':''} ${k==='trader'?'list="tr"':''}>`}</label>`}).join('')}</div>
-<datalist id="tr">${[...new Set(orders.map(x=>x.trader).filter(Boolean))].map(x=>`<option value="${esc(x)}">`).join('')}</datalist><p id="eq" class="c"></p><button class="p">حفظ الطلب</button> <button type="button" data-a="close">إلغاء</button></form>`);eq()}
+ const input=([k,l,t='text'])=>{const v=o[k]??(k==='date'?today():k==='currency'?cfg.cur:k==='pay'?PAY[2]:'');if(t==='T')t=cfg.types;if(t==='P')t=['',...places(v)];return `<label>${esc(l)}${Array.isArray(t)?`<select name="${k}">${opts(t,v)}</select>`:`<input name="${k}" type="${t}" step="any" value="${esc(v)}" ${k==='name'||k==='price'||k==='cost'?'required':''} ${k==='trader'?'list="tr"':''}>`}</label>`};
+ const groups=[['الزبونة',['name','phone','acc','loc']],['الطلب والبضاعة',['date','buy','type','place','status']],['المال',['currency','cost','price','pay','paid','adv','money']],['التاجر',['trader','tphone','tacc']],['خانات إضافية',cfg.fields.map(f=>f.k)]];
+ show(`<form method="dialog" id="of" data-id="${esc(o.id||'')}"><h2>${o.id?'تعديل الطلب':'طلب جديد'}</h2>${groups.filter(g=>g[1].length).map(([t,k])=>`<fieldset><legend>${t}</legend><div class="grid">${k.map(x=>input(all.find(f=>f[0]===x))).join('')}</div>${t==='المال'?'<p id="eq"></p>':''}</fieldset>`).join('')}
+<datalist id="tr">${[...new Set(orders.map(x=>x.trader).filter(Boolean))].map(x=>`<option value="${esc(x)}">`).join('')}</datalist><div class="row save"><button class="p" style="flex:1">حفظ الطلب</button><button type="button" data-a="close">إلغاء</button></div></form>`);eq()}
 function eq(){const f=$('#of');if(!f)return;const p=+f.price.value,m=p-f.cost.value,c=f.currency.value;$('#eq').innerHTML=`المكسب: ${money(m,c)}<br>المتبقي: ${money(rem({pay:f.pay.value,paid:f.paid.value,price:p}),c)}<br>السعر بالعملات الأخرى: ${others(p,c)}<br>المكسب بالعملات الأخرى: ${others(m,c)}`}
 const text=o=>`🧾 وصل #${o.no}\nالتاريخ: ${o.date}\nالزبونة: ${o.name}\nالصنف: ${o.type}\nالإجمالي: ${money(o.price,o.currency)}\nالمدفوع: ${money(o.price-rem(o),o.currency)}\nالمتبقي: ${money(rem(o),o.currency)}\nالحالة: ${o.status}\nشكراً لتسوقك معنا ✨`;
 function file(name,body,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type}));a.download=name;a.click()}
@@ -114,7 +125,7 @@ async function quickSave(t){const o=orders.find(x=>x.id===t.dataset.id),k=t.data
  if(await save(n)){if($('.wrap'))$('.wrap').scrollLeft=x;if(inBill){$('#dlg').close();actions.bill(n)}}}
 document.addEventListener('submit',async e=>{const f=e.target;if(f.id!=='of')return;e.preventDefault();const old=orders.find(o=>o.id===f.dataset.id);
  if(await save({...(old||{id:crypto.randomUUID(),no:Math.max(0,...orders.map(o=>o.no))+1}),...Object.fromEntries(new FormData(f))}))$('#dlg').close()});
-let x0,y0;document.addEventListener('touchstart',e=>{x0=e.target.closest('.wrap,input,dialog')?null:e.touches[0].clientX;y0=e.touches[0].clientY});
+let x0,y0;document.addEventListener('touchstart',e=>{x0=e.target.closest('.chips,input,select,dialog')?null:e.touches[0].clientX;y0=e.touches[0].clientY});
 document.addEventListener('touchend',e=>{if(x0==null||!$('nav'))return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)<80||Math.abs(e.changedTouches[0].clientY-y0)>50)return;const k=Object.keys(TABS);tab=k[(k.indexOf(tab)+(dx>0?1:3))%4];render()});
 (async()=>{if(!sb)return load();const{data:{session}}=await sb.auth.getSession();
  const gate=m=>$('#app').innerHTML=`<div class="c" style="max-width:380px;margin:20vh auto;text-align:center"><h1>دفتر المتابعة والمبيعات</h1><p>${m}</p><p><input id="em" type="email" dir="ltr" autocomplete="username" placeholder="البريد الإلكتروني" style="width:100%"></p><p><input id="pw" type="password" dir="ltr" autocomplete="current-password" placeholder="كلمة السر" style="width:100%"></p><button class="p" data-a="login">دخول</button></div>`;
