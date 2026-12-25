@@ -98,7 +98,7 @@ const actions={new:()=>form({}),edit:o=>form(o),close:()=>$('#dlg').close(),arch
  field:()=>{const label=prompt('اسم الخانة');if(!label)return;const t=prompt('النوع: 1 نص، 2 رقم، 3 تاريخ، 4 قائمة','1');const type=['text','number','date','list'][t-1]||'text';const o=type==='list'?(prompt('الخيارات مفصولة بفاصلة')||'').split(/[,،]/).filter(Boolean):[];save({...cfg,fields:[...cfg.fields,{k:'x'+Date.now(),label,type,opts:o}]})},
  json:()=>{file('daftar-'+today()+'.json',JSON.stringify([cfg,...orders]),'application/json');save({...cfg,backup:Date.now()})},
  csv:()=>{const cols=[['no','الرقم'],...F,...cfg.fields.map(f=>[f.k,f.label])];const cell=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};file('daftar.csv','\ufeff'+[[...cols.map(c=>c[1]),'المكسب'],...orders.map(o=>[...cols.map(c=>o[c[0]]),o.price-o.cost])].map(r=>r.map(cell).join(',')).join('\n'),'text/csv')},
- out:async()=>{await sb.auth.signOut();location.reload()},login:()=>sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href.split('#')[0]}})};
+ out:async()=>{await sb.auth.signOut();location.reload()},login:async()=>{const{error}=await sb.auth.signInWithPassword({email:$('#em').value.trim().toLowerCase(),password:$('#pw').value});if(error)alert('تعذر الدخول: تأكد من البريد وكلمة السر والإنترنت');else location.reload()}};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.t){tab=d.t;q='';render()}else if(d.f){flt=d.f;render()}else if(d.a)actions[d.a](orders.find(o=>o.id===d.id))});
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='q'){q=t.value;const p=t.selectionStart;render();$('#q').focus();$('#q').setSelectionRange(p,p)}
  if(t.id==='amt'||t.id==='ac')$('#res').textContent=others(+$('#amt').value,$('#ac').value);
@@ -115,9 +115,9 @@ async function quickSave(t){const o=orders.find(x=>x.id===t.dataset.id),k=t.data
 document.addEventListener('submit',async e=>{const f=e.target;if(f.id!=='of')return;e.preventDefault();const old=orders.find(o=>o.id===f.dataset.id);
  if(await save({...(old||{id:crypto.randomUUID(),no:Math.max(0,...orders.map(o=>o.no))+1}),...Object.fromEntries(new FormData(f))}))$('#dlg').close()});
 let x0,y0;document.addEventListener('touchstart',e=>{x0=e.target.closest('.wrap,input,dialog')?null:e.touches[0].clientX;y0=e.touches[0].clientY});
-document.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)<80||Math.abs(e.changedTouches[0].clientY-y0)>50)return;const k=Object.keys(TABS);tab=k[(k.indexOf(tab)+(dx>0?1:3))%4];render()});
+document.addEventListener('touchend',e=>{if(x0==null||!$('nav'))return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)<80||Math.abs(e.changedTouches[0].clientY-y0)>50)return;const k=Object.keys(TABS);tab=k[(k.indexOf(tab)+(dx>0?1:3))%4];render()});
 (async()=>{if(!sb)return load();const{data:{session}}=await sb.auth.getSession();
- const gate=m=>$('#app').innerHTML=`<div class="c" style="max-width:380px;margin:20vh auto;text-align:center"><h1>دفتر المتابعة والمبيعات</h1><p>${m}</p><button class="p" data-a="login">تسجيل الدخول عبر Google</button></div>`;
+ const gate=m=>$('#app').innerHTML=`<div class="c" style="max-width:380px;margin:20vh auto;text-align:center"><h1>دفتر المتابعة والمبيعات</h1><p>${m}</p><p><input id="em" type="email" dir="ltr" autocomplete="username" placeholder="البريد الإلكتروني" style="width:100%"></p><p><input id="pw" type="password" dir="ltr" autocomplete="current-password" placeholder="كلمة السر" style="width:100%"></p><button class="p" data-a="login">دخول</button></div>`;
  if(!session)return gate('الدخول للحسابات المصرح لها فقط');
  const{data:ok}=await sb.rpc('is_allowed');if(!ok){await sb.auth.signOut();return gate('هذا البريد غير مصرح له')}
  await load();let timer;sb.channel('rows').on('postgres_changes',{event:'*',schema:'public',table:'store_rows'},()=>{clearTimeout(timer);timer=setTimeout(()=>{if(!$('#dlg').open)load()},500)}).subscribe()})();
